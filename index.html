@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="heroTitle">استكشف المستقبل من خلال العلم</title>
+    <!-- Modern Google Fonts for a High-End Tech Look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="rtl">
+
+    <!-- Interactive Canvas Background -->
+    <canvas id="particle-canvas" class="particle-canvas"></canvas>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-right">
+                <div class="nav-logos">
+                    <img src="images/logo-edu.png" alt="وزارة التعليم">
+                    <img src="images/logo-mohafaza.png" alt="مدارس المحافظة الأهلية">
+                </div>
+                <a href="#home" class="nav-brand">SCIENCE<span class="brand-accent">X</span></a>
+            </div>
+
+            <div class="nav-links">
+                <a href="#home" data-i18n="navHome">الرئيسية</a>
+                <a href="#about" data-i18n="navAbout">نبذة</a>
+                <a href="#difference" data-i18n="navDifference">الفرق</a>
+                <a href="#experiments" data-i18n="navExperiments">التجارب</a>
+                <a href="#team" data-i18n="navTeam">الفريق</a>
+
+                <div class="lang-switch">
+                    <button class="lang-btn active" onclick="changeLanguage('ar')">AR</button>
+                    <button class="lang-btn" onclick="changeLanguage('en')">EN</button>
+                    <button class="lang-btn" onclick="changeLanguage('fr')">FR</button>
+                </div>
+            </div>
+            <button class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero section-padding">
+        <div class="hero-content fade-up">
+            <div class="hero-badge fade-up">✨ <span data-i18n="heroBadge">رؤية جديدة لتقديم العلوم</span></div>
+            <h1 class="fade-up" data-i18n="heroTitle">استكشف المستقبل من خلال العلم</h1>
+            <p class="fade-up" data-i18n="heroSubtitle">معرض رائد يعرض تجارب تقنية، فيزيائية، وعلمية عملية مبتكرة بأسلوب
+                يحاكي المستقبل.</p>
+            <div class="hero-buttons fade-up">
+                <a href="#experiments" class="btn btn-glow" data-i18n="btnViewExp">
+                    <span>عرض التجارب</span>
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <a href="#difference" class="btn btn-outline" data-i18n="btnExplainDiff">اشرح الفرق</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section-padding text-center">
+        <div class="container fade-up">
+            <h2 class="section-title" data-i18n="aboutTitle">نبذة عن المعرض</h2>
+            <p class="lead-text" data-i18n="aboutDesc">يقدم معرضنا مجموعة متنوعة من التجارب التي تشمل المجالات التقنية
+                والفيزيائية والعلمية العملية. نهدف إلى إظهار تطبيق المبادئ العلمية من خلال معروضات جذابة وعملية تتجاوز
+                مجرد مشاريع الأردوينو البسيطة.</p>
+        </div>
+    </section>
+
+    <!-- Difference Section -->
+    <section id="difference" class="difference section-padding">
+        <div class="container">
+            <h2 class="section-title fade-up" data-i18n="diffTitle">الفرق بين التجربة والمشروع</h2>
+            <div class="diff-grid fade-up stagger-children">
+                <div class="glass-card diff-card">
+                    <div class="card-icon"><i class="fas fa-flask"></i></div>
+                    <h3 data-i18n="expTitle">ما هي التجربة؟</h3>
+                    <p data-i18n="expDesc">التجربة هي إجراء علمي يُتخذ لاكتشاف شيء ما، أو اختبار فرضية، أو إثبات حقيقة
+                        معروفة. تركز على عملية التعلم واستكشاف المبادئ العلمية.</p>
+                </div>
+                <div class="glass-card diff-card">
+                    <div class="card-icon accent-icon"><i class="fas fa-rocket"></i></div>
+                    <h3 data-i18n="projTitle">ما هو المشروع؟</h3>
+                    <p data-i18n="projDesc">المشروع هو عمل مخطط له غرض محدد، مثل إيجاد معلومات أو صنع شيء جديد، وغالبًا
+                        ما يطبق المعرفة المكتسبة من التجارب.</p>
+                </div>
+            </div>
+
+            <div class="video-container fade-up mt-huge">
+                <div class="video-wrapper">
+                    <video id="summary-video" class="main-video" src="videos/summary.mp4" autoplay loop muted
+                        playsinline></video>
+                    <div class="mute-overlay mute-toggle">
+                        <i class="fas fa-volume-mute"></i>
+                        <span>كتم الصوت</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiments Section -->
+    <section id="experiments" class="experiments section-padding">
+        <div class="container">
+            <h2 class="section-title fade-up" data-i18n="expSectionTitle">تجاربنا المبتكرة</h2>
+
+            <div class="exp-grid stagger-children">
+                <!-- Experiment 1 -->
+                <div class="glass-card exp-card fade-up">
+                    <div class="exp-header">
+                        <div class="badge badge-tech" data-i18n="exp1Tag">تقنية / Arduino</div>
+                        <h3 data-i18n="exp1Name">نظام الإنذار الذكي</h3>
+                        <p class="exp-resp"><i class="fas fa-user-circle"></i> <span data-i18n="exp1Resp">المسؤول: معتز
+                                أحمد العدوي</span></p>
+                    </div>
+                    <div class="media-grid">
+                        <div class="media-box video-box">
+                            <video class="exp-video" src="videos/fire-alarm.mp4" autoplay loop muted
+                                playsinline></video>
+                            <div class="mute-overlay mute-toggle">
+                                <i class="fas fa-volume-mute"></i>
+                                <span>كتم الصوت</span>
+                            </div>
+                        </div>
+                        <div class="media-box img-box">
+                            <img src="images/fire-alarm.jpg" alt="صورة تركيب نظام الإنذار" class="exp-img">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experiment 2 -->
+                <div class="glass-card exp-card fade-up">
+                    <div class="exp-header">
+                        <div class="badge badge-physics" data-i18n="exp2Tag">فيزياء - كهرباء</div>
+                        <h3 data-i18n="exp2Name">التوصيل على التوالي والتوازي</h3>
+                        <p class="exp-resp"><i class="fas fa-user-circle"></i> <span data-i18n="exp2Resp">المسؤول: عمر
+                                حواس الشمري</span></p>
+                    </div>
+                    <div class="media-grid">
+                        <div class="media-box video-box">
+                            <video class="exp-video" src="videos/series-parallel.mp4" autoplay loop muted
+                                playsinline></video>
+                            <div class="mute-overlay mute-toggle">
+                                <i class="fas fa-volume-mute"></i>
+                                <span>كتم الصوت</span>
+                            </div>
+                        </div>
+                        <div class="media-box img-box">
+                            <img src="images/series-parallel.jpg" alt="صورة التوصيل على التوالي والتوازي"
+                                class="exp-img">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experiment 3 -->
+                <div class="glass-card exp-card fade-up">
+                    <div class="exp-header">
+                        <div class="badge badge-science" data-i18n="exp3Tag">علمية - كيمياء كهربائية</div>
+                        <h3 data-i18n="exp3Name">المحاليل الإلكتروليتية</h3>
+                        <p class="exp-resp"><i class="fas fa-user-circle"></i> <span data-i18n="exp3Resp">المسؤول: سعود
+                                فهد السياري</span></p>
+                    </div>
+                    <div class="media-grid">
+                        <div class="media-box">
+                            <button class="icon-btn xs-btn mute-toggle"><i class="fas fa-volume-mute"></i></button>
+                            <div class="media-icon"><i class="fas fa-play"></i></div>
+                            <span data-i18n="videoPlaceholder">مكان فيديو شرح</span>
+                        </div>
+                        <div class="media-box">
+                            <div class="media-icon"><i class="fas fa-image"></i></div>
+                            <span data-i18n="imgPlaceholder">صورة التوصيل والتركيب</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experiment 4 -->
+                <div class="glass-card exp-card fade-up">
+                    <div class="exp-header">
+                        <div class="badge badge-tech" data-i18n="exp4Tag">تقنية مساعدة</div>
+                        <h3 data-i18n="exp4Name">نظارة ذكية للمكفوفين</h3>
+                        <p class="exp-resp"><i class="fas fa-user-circle"></i> <span data-i18n="exp4Resp">المسؤول: سالم
+                                فواز الشمري</span></p>
+                    </div>
+                    <div class="media-grid">
+                        <div class="media-box">
+                            <button class="icon-btn xs-btn mute-toggle"><i class="fas fa-volume-mute"></i></button>
+                            <div class="media-icon"><i class="fas fa-play"></i></div>
+                            <span data-i18n="videoPlaceholder">مكان فيديو شرح</span>
+                        </div>
+                        <div class="media-box">
+                            <div class="media-icon"><i class="fas fa-image"></i></div>
+                            <span data-i18n="imgPlaceholder">صورة التوصيل والتركيب</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experiment 5 -->
+                <div class="glass-card exp-card fade-up">
+                    <div class="exp-header">
+                        <div class="badge badge-tech" data-i18n="exp5Tag">طاقة متجددة</div>
+                        <h3 data-i18n="exp5Name">نظام تتبع الشمس الذكي</h3>
+                        <p class="exp-resp"><i class="fas fa-user-circle"></i> <span data-i18n="exp5Resp">المسؤول: أحمد
+                                فواز الشمري</span></p>
+                    </div>
+                    <div class="media-grid">
+                        <div class="media-box">
+                            <button class="icon-btn xs-btn mute-toggle"><i class="fas fa-volume-mute"></i></button>
+                            <div class="media-icon"><i class="fas fa-play"></i></div>
+                            <span data-i18n="videoPlaceholder">مكان فيديو شرح</span>
+                        </div>
+                        <div class="media-box">
+                            <div class="media-icon"><i class="fas fa-image"></i></div>
+                            <span data-i18n="imgPlaceholder">صورة التوصيل والتركيب</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="team section-padding">
+        <div class="container">
+            <h2 class="section-title fade-up" data-i18n="teamTitle">فريق العمل</h2>
+
+            <div class="team-grid stagger-children">
+                <div class="team-member fade-up">
+                    <div class="avatar-ring">
+                        <div class="avatar">
+                            <img src="images/logo-moataz.jpg" alt="معتز أحمد العدوي"
+                                onerror="this.onerror=null; this.parentNode.innerHTML='م';">
+                        </div>
+                    </div>
+                    <h4>معتز أحمد العدوي</h4>
+                    <p data-i18n="roleProgrammer">مبرمج ومصمم</p>
+                </div>
+
+                <div class="team-member fade-up">
+                    <div class="avatar-ring">
+                        <div class="avatar">ع</div>
+                    </div>
+                    <h4>عمر حواس الشمري</h4>
+                    <p data-i18n="roleThinker">مفكر ومنفذ</p>
+                </div>
+
+                <div class="team-member fade-up">
+                    <div class="avatar-ring">
+                        <div class="avatar">
+                            <img src="images/logo-salem.jpg" alt="سالم فواز الشمري"
+                                onerror="this.onerror=null; this.parentNode.innerHTML='س';">
+                        </div>
+                    </div>
+                    <h4>سالم فواز الشمري</h4>
+                    <p data-i18n="roleThinker">مفكر ومنفذ</p>
+                </div>
+
+                <div class="team-member fade-up">
+                    <div class="avatar-ring">
+                        <div class="avatar">س</div>
+                    </div>
+                    <h4>سعود فهد السياري</h4>
+                    <p data-i18n="roleThinker">مفكر ومنفذ</p>
+                </div>
+
+                <div class="team-member fade-up">
+                    <div class="avatar-ring">
+                        <div class="avatar">
+                            <img src="images/logo-ahmed.jpg" alt="أحمد فواز الشمري"
+                                onerror="this.onerror=null; this.parentNode.innerHTML='أ';">
+                        </div>
+                    </div>
+                    <h4>أحمد فواز الشمري</h4>
+                    <p data-i18n="roleThinker">مفكر ومنفذ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="fade-up">
+        <div class="container">
+            <div class="footer-content">
+                <p data-i18n="footerText">© 2024 معرض العلوم للتجارب | جميع الحقوق محفوظة لـ MOATAZ</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>
